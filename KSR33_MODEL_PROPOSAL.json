@@ -1,0 +1,28 @@
+{
+ "status": "REJECTED",
+ "reason": "UNPARSEABLE_JSON",
+ "usage": {
+  "ok": true,
+  "text": "{\n  \"genomes\": [\n    {\"min_len\":2,\"max_len\":4,\"support\":2,\"top_k\":16,\"score\":\"compress\",\"include_prims\":0,\"dedup\":1,\"compose\":1,\"compose_top\":8},\n    {\"min_len\":2,\"max_len\":4,\"support\":2,\"top_k\":12,\"score\":\"logcompress\",\"include_prims\":0,\"dedup\":1,\"compose\":1,\"compose_top\":12},\n    {\"min_len\":2,\"max_len\":4,\"support\":3,\"top_k\":20,\"score\":\"support\",\"include_prims\":0,\"dedup\":1,\"compose\":0,\"compose_top\":8},\n    {\"min_len\":2,\"max_len\":5,\"support\":2,\"top_k\":24,\"score\":\"density\",\"include_prims\":1,\"dedup\":1,\"compose\":1,\"compose_top\":8},\n    {\"min_len\":3,\"max_len\":4,\"support\":2,\"top_k\":16,\"score\":\"compress\",\"include_prims\":0,\"dedup\":1,\"compose\":1,\"compose_top\":16},\n    {\"min_len\":2,\"max_len\":3,\"support\":1,\"top_k\":24,\"score\":\"freq\",\"include_prims\":1,\"dedup\":0,\"compose\":0,\"compose_top\":8}\n  ],\n  \"procedures\": [\n    {\n      \"name\": \"concept-boundary mining with dedup\",\n      \"idea\": \"Mine n-grams of length 2-4 that recur in at least 2 dev decompositions, rank by compression gain, drop sub-n-grams of kept ones, and keep ~16 as near-whole concepts.\",\n      \"fields_it_changes\": [\"min_len\",\"max_len\",\"support\",\"score\",\"dedup\",\"top_k\"],\n      \"why\": \"Each of the 8 concepts appears in about 6 of 16 dev rows, so support>=2 filters noise while keeping true concepts. Dedup stops fragments of 4-long concepts from using up slots.\"\n    },\n    {\n      \"name\": \"pairwise macro composition for deep tasks\",\n      \"idea\": \"After mining, compose the top 8-12 macros pairwise into longer macros and fill the remaining slots (up to 24 total), so a 4-concept task fits within the 3-macro solver limit.\",\n      \"fields_it_changes\": [\"compose\",\"compose_top\",\"top_k\"],\n      \"why\": \"Tasks with 4 concepts cannot be expressed with 3 single-concept macros. Pair macros cover them, but only if the base macros are accurate, so keep top_k near 16 to leave room for compositions.\"\n    }\n  ],\n  \"single_best_guess\": {\"min_len\":2,\"max_len\":4,\"support\":2,\"top_k\":16,\"score\":\"compress\",\"include_prims\":0,\"dedup\":1,\"compose\":1,\"compose_top\":8},\n  \"falsifier\": \"If include_prims=1 or max_len=5 with compose=0 matches or beats the best guess on sealed solve rate across several seeds, then concept",
+  "usage": {
+   "input_tokens": 532,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1600,
+   "output_tokens_details": {
+    "thinking_tokens": 654
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost_usd": 0.025596,
+  "seconds": 11.33,
+  "model": "claude-sonnet-5-5",
+  "stop_reason": "max_tokens"
+ }
+}

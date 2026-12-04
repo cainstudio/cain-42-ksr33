@@ -1,0 +1,313 @@
+{
+ "discovered": {
+  "min_len": 2,
+  "max_len": 4,
+  "support": 1,
+  "top_k": 24,
+  "score": "compress",
+  "include_prims": 1,
+  "dedup": 1,
+  "compose": 1,
+  "compose_top": 16
+ },
+ "dev_score": 0.8576388888888888,
+ "evaluated": 54,
+ "log": [
+  {
+   "genome_id": "fac3cca6384fe960",
+   "dev": 0.8211805555555556,
+   "seed": true
+  },
+  {
+   "genome_id": "a20806f2e2dd097f",
+   "dev": 0.10069444444444445,
+   "seed": true
+  },
+  {
+   "genome_id": "9c027404c3e441ee",
+   "dev": 0.7482638888888888,
+   "seed": true
+  },
+  {
+   "genome_id": "0ade947ebbc96457",
+   "dev": 0.8263888888888888,
+   "seed": true
+  },
+  {
+   "genome_id": "9e8837f952dce329",
+   "dev": 0.8506944444444444,
+   "seed": true
+  },
+  {
+   "genome_id": "8a2672d2d56c41b9",
+   "dev": 0.7690972222222222,
+   "seed": true
+  },
+  {
+   "genome_id": "419a32090a9b10a8",
+   "dev": 0.8177083333333334,
+   "seed": true
+  },
+  {
+   "genome_id": "007a89033cefe376",
+   "dev": 0.828125,
+   "seed": true
+  },
+  {
+   "genome_id": "bf605111b4bdd588",
+   "dev": 0.7361111111111112,
+   "seed": true
+  },
+  {
+   "genome_id": "fac3cca6384fe960",
+   "dev": 0.8211805555555556,
+   "seed": true
+  },
+  {
+   "genome_id": "0d4a982341ca99f2",
+   "dev": 0.8350694444444444,
+   "seed": true
+  },
+  {
+   "genome_id": "3413a23f99f1ea27",
+   "dev": 0.5833333333333334
+  },
+  {
+   "genome_id": "d1aba93a102eb442",
+   "dev": 0.6979166666666666
+  },
+  {
+   "genome_id": "e9b2ffa18ca57b38",
+   "dev": 0.3142361111111111
+  },
+  {
+   "genome_id": "ab3a01b7c8d7d611",
+   "dev": 0.7881944444444444
+  },
+  {
+   "genome_id": "81ab5961c7a2f7c4",
+   "dev": 0.21354166666666666
+  },
+  {
+   "genome_id": "fc3f17e6da000cae",
+   "dev": 0.3784722222222222
+  },
+  {
+   "genome_id": "032e2513fc6e01e8",
+   "dev": 0.4548611111111111
+  },
+  {
+   "genome_id": "f3678ff8368dab0f",
+   "dev": 0.8454861111111112
+  },
+  {
+   "genome_id": "fe7d5a36102fda88",
+   "dev": 0.24479166666666666
+  },
+  {
+   "genome_id": "fe1b94ea33b54088",
+   "dev": 0.2326388888888889
+  },
+  {
+   "genome_id": "5bc1a6520accbb06",
+   "dev": 0.8506944444444444
+  },
+  {
+   "genome_id": "6bde8c4a9115cc42",
+   "dev": 0.6076388888888888
+  },
+  {
+   "genome_id": "946bdcba78a79c56",
+   "dev": 0.140625
+  },
+  {
+   "genome_id": "2becd8f3a342cffb",
+   "dev": 0.3611111111111111
+  },
+  {
+   "genome_id": "15951824b8d2c580",
+   "dev": 0.6614583333333334
+  },
+  {
+   "genome_id": "3ffda356ea603deb",
+   "dev": 0.6232638888888888
+  },
+  {
+   "genome_id": "ffcc7c6d6b50c85f",
+   "dev": 0.578125
+  },
+  {
+   "genome_id": "0e08fcd73de83117",
+   "dev": 0.453125
+  },
+  {
+   "genome_id": "eec92343c2b59eea",
+   "dev": 0.5399305555555556
+  },
+  {
+   "genome_id": "4cd3498e895f4e09",
+   "dev": 0.24479166666666666
+  },
+  {
+   "genome_id": "05bddb625801f616",
+   "dev": 0.4010416666666667
+  },
+  {
+   "genome_id": "afcf4a65a0ef1c6e",
+   "dev": 0.2604166666666667
+  },
+  {
+   "genome_id": "6b679e7a8ba0d167",
+   "dev": 0.15104166666666666
+  },
+  {
+   "genome_id": "c81c95f7d8978080",
+   "dev": 0.7777777777777778
+  },
+  {
+   "genome_id": "57871f09e5424ffa",
+   "dev": 0.6145833333333334
+  },
+  {
+   "genome_id": "c6108fc7807d59d2",
+   "dev": 0.7256944444444444
+  },
+  {
+   "genome_id": "0feef5cb87c801b7",
+   "dev": 0.2552083333333333
+  },
+  {
+   "genome_id": "f0f2718ad9eb0366",
+   "dev": 0.59375
+  },
+  {
+   "genome_id": "2b34c50bb97f84ea",
+   "dev": 0.6493055555555556
+  },
+  {
+   "genome_id": "3dadad729d5c41bd",
+   "dev": 0.609375
+  },
+  {
+   "genome_id": "b58090fc3af6c8d6",
+   "dev": 0.5815972222222222
+  },
+  {
+   "genome_id": "633c2f2720380703",
+   "dev": 0.8385416666666666
+  },
+  {
+   "genome_id": "976c87023b6852da",
+   "dev": 0.5885416666666666
+  },
+  {
+   "genome_id": "5bc1a6520accbb06",
+   "dev": 0.8506944444444444
+  },
+  {
+   "genome_id": "229fd9c248420b1a",
+   "dev": 0.8454861111111112
+  },
+  {
+   "genome_id": "599064d36ce768b4",
+   "dev": 0.8489583333333334
+  },
+  {
+   "genome_id": "6f5e4fcf5fb0a2cb",
+   "dev": 0.8142361111111112
+  },
+  {
+   "genome_id": "7a640fb621908de2",
+   "dev": 0.8211805555555556
+  },
+  {
+   "genome_id": "ca368cbd6dd8c2b3",
+   "dev": 0.8350694444444444
+  },
+  {
+   "genome_id": "5bc1a6520accbb06",
+   "dev": 0.8506944444444444
+  },
+  {
+   "genome_id": "599064d36ce768b4",
+   "dev": 0.8489583333333334
+  },
+  {
+   "genome_id": "599064d36ce768b4",
+   "dev": 0.8489583333333334
+  },
+  {
+   "genome_id": "599064d36ce768b4",
+   "dev": 0.8489583333333334
+  },
+  {
+   "genome_id": "6f5e4fcf5fb0a2cb",
+   "dev": 0.8142361111111112
+  },
+  {
+   "genome_id": "976c87023b6852da",
+   "dev": 0.5885416666666666
+  },
+  {
+   "genome_id": "ad725c35e7ddc2cf",
+   "dev": 0.8472222222222222
+  },
+  {
+   "genome_id": "5bc1a6520accbb06",
+   "dev": 0.8506944444444444
+  },
+  {
+   "genome_id": "599064d36ce768b4",
+   "dev": 0.8489583333333334
+  },
+  {
+   "genome_id": "599064d36ce768b4",
+   "dev": 0.8489583333333334
+  },
+  {
+   "genome_id": "45cc62ccbfb7f6ae",
+   "dev": 0.734375
+  },
+  {
+   "genome_id": "633c2f2720380703",
+   "dev": 0.8385416666666666
+  },
+  {
+   "genome_id": "599064d36ce768b4",
+   "dev": 0.8489583333333334
+  },
+  {
+   "genome_id": "b58090fc3af6c8d6",
+   "dev": 0.5815972222222222
+  },
+  {
+   "genome_id": "ce7e517accbbccbb",
+   "dev": 0.8576388888888888
+  },
+  {
+   "genome_id": "35910ddc5f059cb6",
+   "dev": 0.8576388888888888
+  },
+  {
+   "genome_id": "ca368cbd6dd8c2b3",
+   "dev": 0.8350694444444444
+  },
+  {
+   "genome_id": "d6ba22594689dbca",
+   "dev": 0.7413194444444444
+  },
+  {
+   "genome_id": "d6ba22594689dbca",
+   "dev": 0.7413194444444444
+  },
+  {
+   "genome_id": "6d4beddd284dd439",
+   "dev": 0.8177083333333334
+  },
+  {
+   "genome_id": "9c027404c3e441ee",
+   "dev": 0.7482638888888888
+  }
+ ],
+ "note": "searched on development worlds and a development salt only; confirmatory worlds never seen"
+}

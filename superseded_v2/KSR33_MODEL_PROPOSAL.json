@@ -1,0 +1,135 @@
+{
+ "status": "OK",
+ "reason": null,
+ "usage": {
+  "ok": true,
+  "text": "{\n  \"genomes\": [\n    {\"min_len\":2,\"max_len\":4,\"support\":2,\"top_k\":24,\"score\":\"compress\",\"include_prims\":0,\"dedup\":1,\"compose\":1,\"compose_top\":12},\n    {\"min_len\":2,\"max_len\":5,\"support\":2,\"top_k\":20,\"score\":\"logcompress\",\"include_prims\":0,\"dedup\":1,\"compose\":1,\"compose_top\":8},\n    {\"min_len\":2,\"max_len\":4,\"support\":1,\"top_k\":24,\"score\":\"support\",\"include_prims\":0,\"dedup\":0,\"compose\":1,\"compose_top\":16},\n    {\"min_len\":3,\"max_len\":4,\"support\":2,\"top_k\":16,\"score\":\"density\",\"include_prims\":0,\"dedup\":1,\"compose\":1,\"compose_top\":12},\n    {\"min_len\":2,\"max_len\":3,\"support\":3,\"top_k\":12,\"score\":\"freq\",\"include_prims\":1,\"dedup\":1,\"compose\":0,\"compose_top\":8},\n    {\"min_len\":2,\"max_len\":4,\"support\":2,\"top_k\":24,\"score\":\"compress\",\"include_prims\":1,\"dedup\":1,\"compose\":1,\"compose_top\":24}\n  ],\n  \"procedures\": [\n    {\n      \"name\": \"concept-boundary n-gram mining\",\n      \"idea\": \"Mine n-grams of length 2-4 from dev decompositions, keep those recurring in at least 2 rows, rank by compression (length x count), and drop substrings of kept macros to recover whole concepts.\",\n      \"fields_it_changes\": [\"min_len\",\"max_len\",\"support\",\"score\",\"dedup\",\"top_k\"],\n      \"why\": \"Hidden concepts are 2-4 primitives and recur across tasks, so repeated n-grams of that length with support of at least 2 should match concepts. Compression scoring favors the longest recurring units, and dedup frees slots.\"\n    },\n    {\n      \"name\": \"concept-pair composition for the 3-macro budget\",\n      \"idea\": \"After selecting top concept-like macros, add concatenations of the top pairs as extra macros so a task of up to 4 concepts fits within the solver's 3-macro limit.\",\n      \"fields_it_changes\": [\"compose\",\"compose_top\",\"top_k\"],\n      \"why\": \"A task has up to 4 concepts but the solver composes at most 3 macros, so single-concept macros alone cannot cover 4-concept tasks. Pair macros cut the macro count needed, at the cost of library slots and a larger search space under the 20k-state cap.\"\n    }\n  ],\n  \"single_best_guess\": {\"min_len\":2,\"max_len\":4,\"support\":2,\"top_k\":24,\"score\":\"compress\",\"include_prims\":0,\"dedup\":1,\"compose\":1,\"compose_top\":12},\n  \"falsifier\": \"If the compose=0 or include_prims=1 variants match or beat the compose=1, include_prims=0 genomes on sealed solve rate across several seeded families, or if support=1 does as well as support=2, the concept-pair and recurrence reasoning is wrong.\"\n}",
+  "usage": {
+   "input_tokens": 532,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1441,
+   "output_tokens_details": {
+    "thinking_tokens": 437
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost_usd": 0.023211,
+  "seconds": 10.75,
+  "model": "claude-sonnet-5-5",
+  "stop_reason": "end_turn"
+ },
+ "proposal": {
+  "genomes": [
+   {
+    "min_len": 2,
+    "max_len": 4,
+    "support": 2,
+    "top_k": 24,
+    "score": "compress",
+    "include_prims": 0,
+    "dedup": 1,
+    "compose": 1,
+    "compose_top": 12
+   },
+   {
+    "min_len": 2,
+    "max_len": 5,
+    "support": 2,
+    "top_k": 20,
+    "score": "logcompress",
+    "include_prims": 0,
+    "dedup": 1,
+    "compose": 1,
+    "compose_top": 8
+   },
+   {
+    "min_len": 2,
+    "max_len": 4,
+    "support": 1,
+    "top_k": 24,
+    "score": "support",
+    "include_prims": 0,
+    "dedup": 0,
+    "compose": 1,
+    "compose_top": 16
+   },
+   {
+    "min_len": 3,
+    "max_len": 4,
+    "support": 2,
+    "top_k": 16,
+    "score": "density",
+    "include_prims": 0,
+    "dedup": 1,
+    "compose": 1,
+    "compose_top": 12
+   },
+   {
+    "min_len": 2,
+    "max_len": 3,
+    "support": 3,
+    "top_k": 12,
+    "score": "freq",
+    "include_prims": 1,
+    "dedup": 1,
+    "compose": 0,
+    "compose_top": 8
+   },
+   {
+    "min_len": 2,
+    "max_len": 4,
+    "support": 2,
+    "top_k": 24,
+    "score": "compress",
+    "include_prims": 1,
+    "dedup": 1,
+    "compose": 1,
+    "compose_top": 24
+   }
+  ],
+  "procedures": [
+   {
+    "name": "concept-boundary n-gram mining",
+    "idea": "Mine n-grams of length 2-4 from dev decompositions, keep those recurring in at least 2 rows, rank by compression (length x count), and drop substrings of kept macros to recover whole concepts.",
+    "fields_it_changes": [
+     "min_len",
+     "max_len",
+     "support",
+     "score",
+     "dedup",
+     "top_k"
+    ],
+    "why": "Hidden concepts are 2-4 primitives and recur across tasks, so repeated n-grams of that length with support of at least 2 should match concepts. Compression scoring favors the longest recurring units, and dedup frees slots."
+   },
+   {
+    "name": "concept-pair composition for the 3-macro budget",
+    "idea": "After selecting top concept-like macros, add concatenations of the top pairs as extra macros so a task of up to 4 concepts fits within the solver's 3-macro limit.",
+    "fields_it_changes": [
+     "compose",
+     "compose_top",
+     "top_k"
+    ],
+    "why": "A task has up to 4 concepts but the solver composes at most 3 macros, so single-concept macros alone cannot cover 4-concept tasks. Pair macros cut the macro count needed, at the cost of library slots and a larger search space under the 20k-state cap."
+   }
+  ],
+  "single_best_guess": {
+   "min_len": 2,
+   "max_len": 4,
+   "support": 2,
+   "top_k": 24,
+   "score": "compress",
+   "include_prims": 0,
+   "dedup": 1,
+   "compose": 1,
+   "compose_top": 12
+  },
+  "falsifier": "If the compose=0 or include_prims=1 variants match or beat the compose=1, include_prims=0 genomes on sealed solve rate across several seeded families, or if support=1 does as well as support=2, the concept-pair and recurrence reasoning is wrong."
+ }
+}
